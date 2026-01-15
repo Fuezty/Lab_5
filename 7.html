@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtVision - Изображения слева, текст справа</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #9b59b6;
+            --primary-dark: #8e44ad;
+            --secondary-color: #34495e;
+            --accent-color: #e67e22;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f5f7fa;
+            --bg-white: #ffffff;
+            --border-color: #dcdde1;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка с логотипом - НЕ фиксированная */
+        .header {
+            background-color: var(--bg-white);
+            padding: 30px 0 20px;
+            box-shadow: var(--shadow);
+            /* Убрано position: sticky */
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        /* Навигационное меню - 3 элемента */
+        .nav-container {
+            background-color: var(--bg-white);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-item {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            min-width: 140px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Основной контент - изображения слева, текст справа */
+        .content-section {
+            margin-bottom: 70px;
+        }
+
+        /* Блоки контента: всегда изображение слева, текст справа */
+        .content-block {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 80px;
+            align-items: flex-start;
+        }
+
+        /* Колонка с изображением (СЛЕВА) */
+        .image-column {
+            flex: 0 0 45%;
+        }
+
+        .image-card {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .image-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .image-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(155, 89, 182, 0.85);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* Колонка с текстом (СПРАВА) */
+        .text-column {
+            flex: 1;
+            padding-top: 10px;
+        }
+
+        .text-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .text-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .text-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+
+        .text-content p {
+            margin-bottom: 22px;
+        }
+
+        .text-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Футер с контактами */
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 80px 0 50px;
+            margin-top: 50px;
+        }
+
+        .footer-title {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Слайдер контактов */
+        .contacts-slider-container {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .contacts-slider {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .contact-card {
+            flex: 0 0 100%;
+            padding: 60px 50px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        .contact-icon {
+            font-size: 56px;
+            color: var(--primary-color);
+            margin-bottom: 35px;
+        }
+
+        .contact-card h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .contact-info {
+            font-size: 20px;
+            color: #dfe6e9;
+            margin-bottom: 18px;
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Управление слайдером */
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .slider-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.12);
+        }
+
+        /* Индикаторы слайдера */
+        .slider-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 50px;
+        }
+
+        .indicator {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background-color: var(--primary-color);
+            transform: scale(1.4);
+        }
+
+        /* Копирайт */
+        .copyright {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: #b2bec3;
+            font-size: 16px;
+        }
+
+        .copyright a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Единый стиль кнопок */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Разделительная линия между блоками */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border-color), transparent);
+            margin: 60px 0;
+            width: 100%;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .content-block {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .image-column {
+                flex: 0 0 100%;
+                order: 1; /* На мобильных изображения сверху */
+            }
+            
+            .text-column {
+                order: 2;
+            }
+            
+            .image-card {
+                height: 350px;
+            }
+            
+            .nav-menu {
+                gap: 20px;
+            }
+            
+            .nav-item {
+                min-width: 120px;
+                padding: 12px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .nav-item {
+                width: 80%;
+                max-width: 300px;
+            }
+            
+            .logo {
+                font-size: 36px;
+            }
+            
+            .image-card {
+                height: 300px;
+            }
+            
+            .text-title {
+                font-size: 26px;
+            }
+            
+            .contact-card {
+                padding: 40px 30px;
+            }
+            
+            .footer-title {
+                font-size: 28px;
+            }
+            
+            .contact-icon {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .image-card {
+                height: 250px;
+            }
+            
+            .contact-info {
+                font-size: 17px;
+            }
+            
+            .slider-controls {
+                gap: 20px;
+            }
+            
+            .slider-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 20px;
+            }
+            
+            .logo {
+                font-size: 32px;
+            }
+            
+            .text-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка с логотипом - НЕ фиксированная -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">Art<span>Vision</span></div>
+            <!-- Навигационное меню с 3 элементами -->
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li class="nav-item active">Галерея</li>
+                    <li class="nav-item">О нас</li>
+                    <li class="nav-item">Контакты</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container content-section">
+        <!-- Первый блок: изображение слева, текст справа -->
+        <div class="content-block">
+            <div class="image-column">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Современное искусство">
+                    <div class="image-label">ИСКУССТВО</div>
+                </div>
+            </div>
+            
+            <div class="text-column">
+                <h2 class="text-title">Современное искусство</h2>
+                <div class="text-content">
+                    <p>В современном искусстве нет границ. Художники экспериментируют с формами, материалами и техниками, создавая работы, которые заставляют зрителя задуматься и почувствовать.</p>
+                    <p>Наша галерея представляет работы как <span class="highlight">молодых перспективных авторов</span>, так и признанных мастеров. Мы верим, что искусство должно быть доступным и понятным каждому.</p>
+                    <p>Выставки в нашем пространстве регулярно обновляются, предоставляя посетителям возможность знакомиться с актуальными тенденциями в мире искусства.</p>
+                    <button class="btn">Посетить выставку</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider"></div>
+        
+        <!-- Второй блок: изображение слева, текст справа -->
+        <div class="content-block">
+            <div class="image-column">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Фотография">
+                    <div class="image-label">ФОТОГРАФИЯ</div>
+                </div>
+            </div>
+            
+            <div class="text-column">
+                <h2 class="text-title">Художественная фотография</h2>
+                <div class="text-content">
+                    <p>Фотография — это не просто фиксация момента, а способ выразить свое видение мира. Художественные фотографии рассказывают истории, передают эмоции и создают настроение.</p>
+                    <p>В нашей коллекции представлены работы фотографов из разных стран, каждый из которых имеет свой <span class="highlight">уникальный стиль</span> и подход к созданию изображений.</p>
+                    <p>Мы проводим мастер-классы и воркшопы с известными фотографами, где участники могут не только узнать о технических аспектах, но и развить свой творческий взгляд.</p>
+                    <button class="btn">Посмотреть работы</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер с контактами -->
+    <footer class="footer">
+        <div class="container">
+            <h2 class="footer-title">Контакты</h2>
+            
+            <div class="contacts-slider-container">
+                <div class="contacts-slider" id="contactsSlider">
+                    <!-- Контакт 1 -->
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Галерея ArtVision</h3>
+                        <div class="contact-info">г. Санкт-Петербург, наб. реки Фонтанки, д. 34</div>
+                        <div class="contact-info">Арт-центр "Пушкинская, 10"</div>
+                    </div>
+                    
+                    <!-- Контакт 2 -->
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Телефоны</h3>
+                        <div class="contact-info">+7 (812) 345-67-89</div>
+                        <div class="contact-info">+7 (921) 987-65-43</div>
+                        <div class="contact-info">Ежедневно: 11:00 - 20:00</div>
+                    </div>
+                    
+                    <!-- Контакт 3 -->
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Электронная почта</h3>
+                        <div class="contact-info">
+                            <a href="mailto:info@artvision.ru">info@artvision.ru</a>
+                        </div>
+                        <div class="contact-info">
+                            <a href="mailto:exhibitions@artvision.ru">exhibitions@artvision.ru</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Управление слайдером -->
+            <div class="slider-controls">
+                <button class="slider-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Индикаторы слайдера -->
+            <div class="slider-indicators" id="sliderIndicators">
+                <div class="indicator active" data-index="0"></div>
+                <div class="indicator" data-index="1"></div>
+                <div class="indicator" data-index="2"></div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 ArtVision Gallery. Все права защищены.</p>
+                <p style="margin-top: 20px; font-size: 16px;">Следите за нашими выставками: 
+                    <a href="#"><i class="fab fa-instagram" style="margin: 0 12px;"></i></a>
+                    <a href="#"><i class="fab fa-vk" style="margin: 0 12px;"></i></a>
+                    <a href="#"><i class="fab fa-telegram" style="margin: 0 12px;"></i></a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы слайдера
+            const slider = document.getElementById('contactsSlider');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            let currentSlide = 0;
+            const totalSlides = document.querySelectorAll('.contact-card').length;
+            let autoSlideInterval;
+            
+            // Функция обновления слайдера
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Переход к следующему слайду
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            }
+            
+            // Переход к предыдущему слайду
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            }
+            
+            // Обработчики событий для кнопок
+            nextBtn.addEventListener('click', function() {
+                nextSlide();
+                resetAutoSlide();
+            });
+            
+            prevBtn.addEventListener('click', function() {
+                prevSlide();
+                resetAutoSlide();
+            });
+            
+            // Обработчики событий для индикаторов
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    currentSlide = parseInt(this.getAttribute('data-index'));
+                    updateSlider();
+                    resetAutoSlide();
+                });
+            });
+            
+            // Автоматическое перелистывание
+            function startAutoSlide() {
+                autoSlideInterval = setInterval(nextSlide, 5000);
+            }
+            
+            // Сброс автоматического перелистывания
+            function resetAutoSlide() {
+                clearInterval(autoSlideInterval);
+                startAutoSlide();
+            }
+            
+            // Запуск автоматического перелистывания
+            startAutoSlide();
+            
+            // Остановка при наведении на слайдер
+            slider.addEventListener('mouseenter', function() {
+                clearInterval(autoSlideInterval);
+            });
+            
+            // Возобновление при уходе курсора
+            slider.addEventListener('mouseleave', function() {
+                startAutoSlide();
+            });
+            
+            // Навигационное меню (3 элемента)
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navItems.forEach(navItem => {
+                        navItem.classList.remove('active');
+                    });
+                    
+                    this.classList.add('active');
+                    
+                    // Плавная прокрутка к соответствующему разделу
+                    const itemText = this.textContent;
+                    if (itemText === 'Галерея') {
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    } else if (itemText === 'О нас') {
+                        document.querySelector('.content-section').scrollIntoView({behavior: 'smooth'});
+                    } else if (itemText === 'Контакты') {
+                        document.querySelector('.footer').scrollIntoView({behavior: 'smooth'});
+                    }
+                });
+            });
+            
+            // Кнопки в текстовых блоках
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach((btn, index) => {
+                btn.addEventListener('click', function() {
+                    // Анимация нажатия кнопки
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 300);
+                    
+                    // Изменение текста кнопки
+                    const originalText = this.textContent;
+                    this.textContent = 'Загрузка...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.disabled = false;
+                        
+                        // Показ сообщения об успехе
+                        if (index === 0) {
+                            alert('Билеты на выставку забронированы! На ваш email отправлено подтверждение.');
+                        } else {
+                            alert('Открывается онлайн-галерея работ...');
+                        }
+                    }, 1500);
+                });
+            });
+            
+            // Клик по изображениям (все изображения слева)
+            const imageCards = document.querySelectorAll('.image-card');
+            imageCards.forEach((card, index) => {
+                card.addEventListener('click', function() {
+                    const label = this.querySelector('.image-label').textContent;
+                    
+                    // Эффект "всплытия" изображения
+                    this.style.transform = 'translateY(-12px) scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-12px)';
+                    }, 300);
+                    
+                    // Открытие модального окна с увеличенным изображением
+                    const modal = document.createElement('div');
+                    modal.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background-color: rgba(0,0,0,0.9);
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        z-index: 1000;
+                        cursor: pointer;
+                    `;
+                    
+                    const img = document.createElement('img');
+                    img.src = this.querySelector('img').src;
+                    img.style.cssText = `
+                        max-width: 90%;
+                        max-height: 90%;
+                        border-radius: 8px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                    `;
+                    
+                    modal.appendChild(img);
+                    document.body.appendChild(modal);
+                    
+                    // Закрытие модального окна при клике
+                    modal.addEventListener('click', function() {
+                        document.body.removeChild(modal);
+                    });
+                    
+                    console.log(`Открыто изображение: ${label}, блок ${index + 1}`);
+                });
+            });
+            
+            // Плавное появление элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию появления к элементам
+            const animatedElements = document.querySelectorAll('.content-block, .footer-title');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
